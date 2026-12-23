@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PULSE — BTR Leaderboard</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1018;--surface:#111925;--surface2:#151f2e;--line:#263343;--txt:#eef3fa;--muted:#95a6bb;--accent:#74e5ca;--blue:#7da5ff;--gold:#ecc375;--danger:#ffa6a6;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt)}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}header{display:flex;position:sticky;top:0;z-index:9;align-items:center;justify-content:space-between;padding:15px 32px;border-bottom:1px solid var(--line);background:#0b1018ee;backdrop-filter:blur(12px);gap:15px} .brand{display:flex;align-items:center;gap:12px}.logo{height:38px;width:38px;border-radius:11px;background:var(--accent);color:#102925;font-weight:950;font-size:23px;display:grid;place-items:center}.brand strong{display:block;font-size:19px;line-height:1.15;letter-spacing:.08em}.brand small{color:var(--muted);font-size:11px}nav{display:flex;gap:5px}button,.seg button{border:1px solid transparent;background:none;color:var(--muted);border-radius:9px;padding:10px 14px;font-weight:650;white-space:nowrap}nav button.active,.seg button.active{background:#263a46;color:var(--accent)}button:hover{color:var(--txt);background:#1b2838}button.outline{border-color:var(--line)}.actions{display:flex;align-items:center;gap:9px}.status{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--gold);white-space:nowrap}.dot{width:7px;height:7px;border-radius:50%;background:var(--gold)}main{max-width:1450px;margin:auto;padding:30px 32px 40px}.heading{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:22px}.eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--accent);text-transform:uppercase;margin-bottom:6px}h1{margin:0;font-size:clamp(25px,4vw,39px);letter-spacing:-.045em;line-height:1.13}h2{font-size:19px;margin:0;letter-spacing:-.02em}p{color:var(--muted);margin:6px 0;line-height:1.5;font-size:14px}.seg{display:flex;border:1px solid var(--line);border-radius:11px;padding:3px;gap:3px;align-self:flex-start}.seg button{padding:9px 15px}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:19px;min-width:0}.metric .lbl{font-weight:650;font-size:13px;color:var(--muted)}.metric .num{font-variant-numeric:tabular-nums;font-size:34px;font-weight:800;letter-spacing:-.05em;line-height:1.3}.metric .sub{font-size:12px;color:var(--muted)}.metric:first-child .num{color:var(--accent)}.goalBar,.bar{background:#233041;border-radius:999px;height:6px;overflow:hidden}.goalBar{margin:9px 0 5px}.fill{height:100%;background:var(--accent);border-radius:999px}.podium{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.pod{display:flex;align-items:center;gap:13px;background:linear-gradient(125deg,#182431,#111925);border:1px solid var(--line);border-radius:12px;padding:15px 17px;min-width:0}.pod:first-child{border-color:#926e38;background:linear-gradient(125deg,#352b20,#151b24)}.medal{width:38px;height:38px;display:grid;place-items:center;flex:none;border-radius:10px;color:#101820;font-size:18px;font-weight:850;background:#aec3d9}.pod:first-child .medal{background:var(--gold)}.pod:nth-child(3) .medal{background:#c79981}.pod .who{min-width:0}.pod strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pod label{font-size:12px;color:var(--muted)}.pod .score{margin-left:auto;font-size:28px;font-weight:800;font-variant-numeric:tabular-nums}.panel{border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}.panelhead{padding:17px 19px;display:flex;align-items:center;justify-content:space-between;gap:12px}.panelhead h2{margin:0}.right{display:flex;gap:8px;align-items:center}.search,select{padding:11px 13px;border:1px solid var(--line);border-radius:9px;background:#0d1520;color:var(--txt);min-width:0}.search{width:min(230px,32vw)}.search::placeholder{color:var(--muted)}.table-scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}th{background:#151f2d;color:var(--muted);font-size:11px;letter-spacing:.05em;text-transform:uppercase;font-weight:700}td,th{padding:13px 15px;border-top:1px solid var(--line)}td.numcell,th.numcell{text-align:right}td.primary{font-weight:760;color:var(--accent);font-size:16px}td.week{font-weight:700;color:var(--blue)}td.agent{font-weight:700}.rank{color:var(--muted);font-weight:700;width:60px}.rank.top{color:var(--gold)}.microbar{height:4px;min-width:70px;border-radius:9px;background:#233043;margin-top:5px}.microbar span{display:block;height:100%;background:var(--accent);border-radius:9px}.microbar.week span{background:var(--blue)}tfoot td{color:var(--muted)}.foot{display:flex;justify-content:space-between;gap:15px;margin-top:13px;color:var(--muted);font-size:12px}section[hidden]{display:none!important}.tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:15px}.selector-row{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}.selector-row label{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:12px;flex:1;min-width:160px}.chart{margin:18px 0 8px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));height:205px;gap:7px;align-items:stretch}.group{display:flex;flex-direction:column;justify-content:flex-end;min-width:0;gap:8px}.bars{display:flex;position:relative;height:170px;align-items:flex-end;gap:5px;justify-content:center;border-bottom:1px solid var(--line)}.vbar{position:relative;width:35%;min-height:0;background:var(--accent);border-radius:5px 5px 0 0;display:flex;justify-content:center;max-width:36px}.vbar.alt{background:var(--blue)}.vbar span{position:absolute;top:-20px;color:var(--txt);font-size:11px;white-space:nowrap}.xlab{text-align:center;color:var(--muted);font-size:11px}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.mark{display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--accent);margin-right:5px}.mark.alt{background:var(--blue)}.summarynum{font-weight:780;font-size:30px}.summarynum small{font-size:14px;color:var(--muted);font-weight:500}.summaryline{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid var(--line);font-size:13px}.banner{padding:13px 16px;background:#25271f;border:1px solid #625639;border-radius:10px;color:#ede0c0;font-size:13px;margin-top:16px;display:flex;gap:8px;align-items:center;justify-content:space-between}.banner button{color:var(--gold);border-color:#625639}.tv header nav,.tv .actions .status,.tv .banner,.tv .search,.tv .tools,.tv .foot .detail{display:none}.tv main{max-width:none}.tv td{font-size:19px;padding:16px}.tv .pod .score{font-size:35px}.tv .metric .num{font-size:44px}.tv header{position:static}.note{color:var(--muted);font-size:12px;margin-top:12px}.trackerbox{display:grid;gap:14px}.trackerbox input,.trackerbox textarea{background:#0d1520;color:var(--txt);border:1px solid var(--line);padding:12px;border-radius:9px;font:inherit;width:100%}.trackerbox label{font-size:13px;color:var(--muted);display:grid;gap:6px}.trackbuttons{display:flex;gap:10px}.trackbuttons button{flex:1;border:1px solid var(--line);color:var(--accent)}.trackbuttons button:last-child{color:var(--danger)}.record{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}.record button{padding:4px 8px}.empty{padding:24px!important;text-align:center;color:var(--muted)}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:1000px){header{flex-wrap:wrap}nav{order:3;width:100%;overflow:auto}main{padding:23px 20px}header{padding:12px 20px}.kpis{grid-template-columns:repeat(2,1fr)}}@media(max-width:650px){header{padding:10px 12px;gap:6px}.brand strong{font-size:16px}.status{font-size:11px}.actions .outline{font-size:12px;padding:8px}.logo{width:32px;height:32px}nav button{padding:9px 12px;font-size:13px}main{padding:20px 12px}.heading{flex-direction:column;align-items:flex-start}.kpis{gap:8px}.card{padding:14px}.metric .num{font-size:29px}.podium{gap:6px;grid-template-columns:1fr}.pod{padding:10px 13px}.pod .medal{width:30px;height:30px}.pod .score{font-size:22px}.panelhead{align-items:flex-start;flex-direction:column;padding:12px}.right{width:100%}.search{width:100%}.tools-grid{grid-template-columns:1fr}td,th{padding:11px 12px}.foot{flex-wrap:wrap}.banner{align-items:flex-start;flex-direction:column}.tv td{font-size:14px;padding:10px}.chart{gap:4px}}
+
+/* BTR: TV is intentionally the default. Keep connection states visible at all times. */
+.tv .actions .status{display:flex}.tv .foot .detail{display:inline}.tv .status{font-size:12px}.tv main{padding:18px 28px 22px}.tv .heading{margin-bottom:12px}.tv .card{padding:12px 17px}.tv .podium{margin:10px 0;gap:10px}.tv .pod{padding:10px 14px}.tv .pod .score{font-size:30px}.tv .metric .num{font-size:38px}.tv .panelhead{padding:9px 15px}.tv td{font-size:16px;padding:9px 10px}.tv th{padding:9px 10px}.tv .heading h1{font-size:30px}.tv .panelhead p{margin:2px 0}.tv .foot{margin-top:7px}.tv .microbar{height:4px;min-width:46px}.tv .rank{width:auto}.status.ok{color:var(--accent)}.status.ok .dot{background:var(--accent)}.status.error{color:var(--danger)}.status.error .dot{background:var(--danger)}.status.mixed{color:var(--gold)}.status.mixed .dot{background:var(--gold)}.status.loading{color:var(--muted)}.status.loading .dot{background:var(--muted)}.status{white-space:normal}.sources{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 0}.source-chip{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:6px 8px;color:var(--muted)}.source-chip.ok{color:var(--accent);border-color:#36584f}.source-chip.error{color:var(--danger);border-color:#70434a}.source-chip.loading{color:var(--muted)}.source-chip.stale{color:var(--gold);border-color:#6e5730}.call{color:#b4c5e2;font-weight:650}.unknown{color:var(--muted)!important;font-weight:500!important}.rank.unranked{color:var(--muted)}.table-scroll{max-width:100%}td.agent{white-space:normal;min-width:120px}.tv .heading .eyebrow{margin-bottom:2px}.podium:empty{display:none}.tv .sources{margin-top:6px}.tv .source-chip{padding:3px 6px}.tv .panelhead .right{display:none}.tv .kpis{gap:10px}.tv .banner[hidden]{display:none}.banner[hidden]{display:none}@media(max-width:650px){.tv main{padding:12px}.tv .heading h1{font-size:27px}.tv .metric .num{font-size:28px}.tv .card{padding:10px}.tv .pod{padding:8px 10px}.tv .pod .score{font-size:22px}.tv td,.tv th{font-size:12px;padding:8px}.tv .status{max-width:100px;font-size:10px}.tv .head{flex-wrap:wrap}.tv .heading{gap:7px}.tv .seg button{padding:7px 9px}.tv .kpis{gap:6px}}
+</style></head>
+<body class="tv">
+<header><div class="brand"><div class="logo" aria-hidden="true">P</div><div><strong>PULSE</strong><small>Customer Service · BTR</small></div></div><nav aria-label="Navegación"><button data-page="board" class="active">Leaderboard</button><button data-page="analytics">Analítica</button><button data-page="compare">Comparador</button><button data-page="tracker">Mi registro</button></nav><div class="actions"><span id="status" class="status loading" role="status"><span class="dot"></span><span id="statusText">Conectando…</span></span><button class="outline" id="tv" aria-pressed="true">Salir de TV</button></div></header>
+<main>
+<section id="board">
+<div class="heading"><div><div class="eyebrow">Customer Service BTR</div><h1>Reviews Leaderboard</h1><p id="cycle">Buscando periodo actual…</p><div class="sources"><span id="dailyStatus" class="source-chip loading">Diaria: conectando</span><span id="weeklyStatus" class="source-chip loading">Semanal: conectando</span></div></div><div class="seg" aria-label="Orden de clasificación"><button data-order="today" class="active" aria-pressed="true">Hoy</button><button data-order="week" aria-pressed="false">Semana validada</button></div></div>
+<div class="kpis"><div class="card metric"><div class="lbl">Reviews hoy</div><div class="num" id="daily">—</div><div class="sub" id="dailyNote">Customer service BTR Sheet</div></div><div class="card metric"><div class="lbl">Reviews validadas</div><div class="num" id="weekly">—</div><div class="sub" id="weeklyNote">BTR Validations Dashboard</div></div><div class="card metric"><div class="lbl">Calls hoy</div><div class="num" id="callsToday">—</div><div class="sub" id="callsTodayNote">Reporte diario</div></div><div class="card metric"><div class="lbl">Calls validadas</div><div class="num" id="callsWeek">—</div><div class="sub" id="callsWeekNote">Acumulado semanal</div></div></div>
+<div class="podium" id="podium" aria-label="Tres primeros por Reviews"></div>
+<div class="panel"><div class="panelhead"><div><h2>Clasificación del equipo</h2><p id="count">Cargando…</p></div><div class="right"><label class="sr-only" for="search">Buscar agente</label><input id="search" class="search" placeholder="Buscar agente…" type="search"><button id="refresh" class="outline">Actualizar</button></div></div><div class="table-scroll"><table><thead><tr><th>Posición</th><th>Agente</th><th class="numcell">Reviews hoy</th><th class="numcell">Calls hoy</th><th class="numcell dayHead">Mié</th><th class="numcell dayHead">Jue</th><th class="numcell dayHead">Vie</th><th class="numcell dayHead">Sáb</th><th class="numcell dayHead">Lun</th><th class="numcell dayHead">Mar</th><th class="numcell">Reviews val.</th><th class="numcell">Calls val.</th></tr></thead><tbody id="ranking"></tbody></table></div></div>
+<div class="foot"><span id="updated">Última lectura: —</span><span class="detail">Las 6 columnas por día son Reviews validadas · Calls equivalen a credit pulls · “—” = sin dato.</span></div>
+<div class="banner" id="connectionNote" hidden><span id="connectionMessage"></span><button id="retry">Reintentar</button></div>
+</section>
+<section id="analytics" hidden><div class="heading"><div><div class="eyebrow">Analítica individual</div><h1>Tu evolución</h1><p>Compara los valores del ciclo semanal y el dato de hoy con el promedio de quienes tienen datos.</p></div></div><div class="card"><div class="selector-row"><label>Seleccionar agente<select id="agent"></select></label><label>Métrica<select id="metricA"><option value="reviews">Reviews</option><option value="calls">Calls</option></select></label></div><h2 id="analysisTitle"></h2><div class="chart" id="analysisChart"></div><div class="legend" id="analysisLegend"></div><div class="note">Los días sin validación se dibujan como “—”, no como cero. Hoy no se suma otra vez al total validado.</div></div><div class="tools-grid"><div class="card" id="agentSummary"></div><div class="card"><h2>Lectura correcta del resultado</h2><p>El promedio excluye celdas vacías y conserva los ceros registrados. La hoja semanal es la fuente de validaciones; el dato diario se muestra por separado.</p></div></div></section>
+<section id="compare" hidden><div class="heading"><div><div class="eyebrow">Comparación de agentes</div><h1>Cara a cara</h1><p>Compara Reviews o Calls usando una escala común.</p></div></div><div class="card"><div class="selector-row"><label>Agente A<select id="agentA"></select></label><label>Agente B<select id="agentB"></select></label><label>Métrica<select id="metricB"><option value="reviews">Reviews</option><option value="calls">Calls</option></select></label></div><div id="compareChart" class="chart"></div><div id="compareLegend" class="legend"></div></div><div class="tools-grid" id="compareSummary"></div></section>
+<section id="tracker" hidden><div class="heading"><div><div class="eyebrow">Herramienta personal</div><h1>Mi registro</h1><p>Contador personal de referencia, independiente de las hojas oficiales.</p></div></div><div class="tools-grid"><div class="card trackerbox"><h2>Registrar actividad</h2><div class="trackbuttons"><button data-track="Review">+ Review</button><button data-track="Call">+ Call</button></div><p id="trackMsg" aria-live="polite"></p><div class="note">Este contador solo vive en la sesión actual; no modifica Google Sheets ni el ranking global.</div></div><div class="card"><h2>Actividad de esta sesión</h2><div id="records"></div></div></div></section>
+</main>
+<script>
+'use strict';
+// CONFIGURACIÓN — Los IDs de ambas hojas se han verificado.
+// Sin API key, se utiliza Google Visualization (lectura pública/compartida con enlace).
+// Si la empresa usa Google Sheets API, configure una API key propia restringida a su sitio y Sheets API.
+// Una API key NO concede acceso a documentos privados.
+const CONFIG=Object.freeze({
+  dailySheetId:'1PByxLJhLmgn7gDHrlrBnxptYIIu-9zKVcUUP7p-S77U',
+  weeklySheetId:'1fCgSdZjP7P0SZCw-ZK8xSH_9c2aZKNHnLn1QYq6GwWc',
+  apiKey:'',
+  timezone:'America/Tijuana',
+  dailyRefresh:12000,
+  weeklyRefresh:300000,
+  weekCutoffHour:12,
+  dailyRange:'A2:D150',
+  weeklyRange:'A3:O150'
+});
+const $=id=>document.getElementById(id);
+const blankDays=()=>Array(6).fill(null);
+const dayNames=['Mié','Jue','Vie','Sáb','Lun','Mar'];
+const offsets=[0,1,2,3,5,6];
+const fmt=new Intl.NumberFormat('es-MX',{maximumFractionDigits:1});
+const display=v=>v===null||v===undefined?'—':fmt.format(v);
+function numeric(v){if(v===null||v===undefined||String(v).trim()==='')return null;const n=Number(typeof v==='string'?v.trim().replace(/,/g,''):v);return Number.isFinite(n)&&n>=0?n:null}
+function summable(vals){const valid=vals.filter(v=>typeof v==='number'&&Number.isFinite(v));return valid.length?valid.reduce((a,b)=>a+b,0):null}
+function add(a,b){return summable([a,b])}
+function normName(s){return String(s??'').normalize('NFD').replace(/\p{M}/gu,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim().toUpperCase()}
+function normId(v){return String(v??'').trim().replace(/^0+(?=\d+$)/,'')}
+function validName(v){const n=normName(v);return n.length>0&&!/^(TOTAL(S)?|GRAND TOTAL|WEEKLY|NAME|NOMBRE|AGENT|AGENT NAME|COLU(MNA|MN) 1|ID|AGENT ID)$/.test(n)}
+function dateParts(now=new Date()){
+  const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:CONFIG.timezone,year:'numeric',month:'numeric',day:'numeric',hour:'numeric',hourCycle:'h23'}).formatToParts(now).filter(x=>x.type!=='literal').map(x=>[x.type,Number(x.value)]));
+  return {date:new Date(Date.UTC(p.year,p.month-1,p.day)),hour:p.hour};
+}
+function shift(d,n){return new Date(d.getTime()+n*86400000)}
+function isoWeek(d){const t=new Date(d);t.setUTCDate(t.getUTCDate()+4-(t.getUTCDay()||7));return Math.ceil(((t-Date.UTC(t.getUTCFullYear(),0,1))/86400000+1)/7)}
+function dailyName(d){return new Intl.DateTimeFormat('en-US',{timeZone:'UTC',month:'short',day:'2-digit'}).format(d)}
+function period(now=new Date()){
+  const {date,hour}=dateParts(now);let start=shift(date,-((date.getUTCDay()+4)%7));
+  if(date.getUTCDay()===3&&hour<CONFIG.weekCutoffHour)start=shift(start,-7);
+  const num=isoWeek(start), dateKey=date.toISOString().slice(0,10), weekKey=start.toISOString().slice(0,10);
+  return {daily:dailyName(date),weekly:'W'+num,start,date,dateKey,weekKey,days:offsets.map(n=>shift(start,n))};
+}
+function parseDaily(values){
+  // Daily: A = Name, B = ID, C = Transfers/Reviews, D = credit pulls/Calls.
+  return values.filter(r=>validName(r[0])).map(r=>({id:normId(r[1]),name:String(r[0]).trim(),today:numeric(r[2]),callsToday:numeric(r[3])}));
+}
+function parseWeekly(values){
+  // Weekly: A/B = ID/Name; C,E,G,I,K,M = Calls; D,F,H,J,L,N = Reviews; O = weekly Reviews.
+  return values.filter(r=>validName(r[1])).map(r=>{
+    const days=[3,5,7,9,11,13].map(c=>numeric(r[c]));
+    const callDays=[2,4,6,8,10,12].map(c=>numeric(r[c]));
+    return {id:normId(r[0]),name:String(r[1]).trim(),days,callDays,week:numeric(r[14])??summable(days),callsWeek:summable(callDays),today:null,callsToday:null};
+  });
+}
+function mergeData(weekly,daily){
+  const roster=[];let ambiguous=0;
+  function match(person){
+    const id=person.id, key=normName(person.name);
+    if(id){const exact=roster.filter(a=>a.id===id);if(exact.length===1)return {target:exact[0]};if(exact.length>1)return {ambiguous:true};}
+    const candidates=roster.filter(a=>normName(a.name)===key && (!id||!a.id||a.id===id));
+    return candidates.length===1?{target:candidates[0]}:candidates.length>1?{ambiguous:true}:{};
+  }
+  for(const p of weekly){
+    const found=match(p);
+    if(found.ambiguous){ambiguous++;continue}
+    if(found.target){ // Same validated agent repeated: avoid double counting.
+      ambiguous++;continue;
+    }
+    roster.push({...p,days:[...p.days],callDays:[...p.callDays]});
+  }
+  for(const p of daily){
+    let found=match(p), a=found.target;
+    if(found.ambiguous){ambiguous++;continue}
+    if(!a){a={id:p.id,name:p.name,days:blankDays(),callDays:blankDays(),week:null,callsWeek:null,today:null,callsToday:null};roster.push(a)}
+    if(!a.id&&p.id)a.id=p.id;
+    // Add repeated daily entries for the same confirmed agent (legacy behavior).
+    a.today=add(a.today,p.today);a.callsToday=add(a.callsToday,p.callsToday);
+  }
+  roster.forEach((a,i)=>a.key=a.id?'ID:'+a.id:'NAME:'+normName(a.name)+':'+i);
+  return {rows:roster,ambiguous};
+}
+function apiRead(id,sheet,range){
+  const a1="'"+sheet.replace(/'/g,"''")+"'!"+range;
+  const url='https://sheets.googleapis.com/v4/spreadsheets/'+id+'/values/'+encodeURIComponent(a1)+'?valueRenderOption=UNFORMATTED_VALUE&key='+encodeURIComponent(CONFIG.apiKey);
+  const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),10000);
+  return fetch(url,{cache:'no-store',signal:controller.signal}).then(async r=>{if(!r.ok)throw new Error('Sheets API HTTP '+r.status);const v=await r.json();if(!Array.isArray(v.values))return [];return v.values}).finally(()=>clearTimeout(timer));
+}
+let callbackSeq=0;
+function gvizRead(id,sheet,range){
+  // JSONP avoids cross-origin fetch restrictions on GitHub Pages, without a public API key.
+  return new Promise((resolve,reject)=>{
+    const callback='__btrSheet_'+Date.now()+'_'+(++callbackSeq);
+    const script=document.createElement('script');
+    const timer=setTimeout(()=>finish(new Error('Tiempo de espera agotado')),12000);
+    function finish(err,data){clearTimeout(timer);script.remove();delete window[callback];err?reject(err):resolve(data)}
+    window[callback]=result=>{
+      if(result?.status!=='ok'||!result.table){finish(new Error('No fue posible leer la pestaña '+sheet));return}
+      finish(null,(result.table.rows||[]).map(r=>(r.c||[]).map(cell=>cell?.v??null)));
+    };
+    script.onerror=()=>finish(new Error('Sin acceso a Google Sheets'));
+    const q=new URLSearchParams({sheet,range,headers:'0',tqx:'out:json;responseHandler:'+callback+';reqId:'+callbackSeq,_:String(Date.now())});
+    script.src='https://docs.google.com/spreadsheets/d/'+id+'/gviz/tq?'+q;
+    document.head.appendChild(script);
+  });
+}
+function readSheet(id,tab,range){return CONFIG.apiKey.trim()?apiRead(id,tab,range):gvizRead(id,tab,range)}
+let periods=period(), rows=[], ambiguous=0, order='today', page='board', records=[], counter=0;
+const makeState=()=>({key:null,tab:null,values:null,at:null,error:null,busy:false,lastAttempt:0});
+const source={daily:makeState(),weekly:makeState()};
+function labelDate(d){return new Intl.DateTimeFormat('es-MX',{timeZone:'UTC',day:'numeric',month:'short'}).format(d)}
+function sourceKey(kind,p){return kind==='daily'?p.dateKey:p.weekKey}
+function alignPeriod(){
+  periods=period();let changed=false;
+  for(const kind of ['daily','weekly']){
+    const s=source[kind],key=sourceKey(kind,periods);
+    if(s.key!==key){changed=true;s.key=key;s.tab=periods[kind];s.values=null;s.at=null;s.error=null;s.lastAttempt=0;}
+  }
+  return changed;
+}
+function refreshData(force=false){
+  const changed=alignPeriod();
+  for(const kind of ['daily','weekly']){
+    const s=source[kind], interval=kind==='daily'?CONFIG.dailyRefresh:CONFIG.weeklyRefresh;
+    // Retry a failed or missing sheet every 30s (daily every 12s).
+    const wait=s.error?Math.min(interval,30000):interval;
+    if(!s.busy&&(force||Date.now()-s.lastAttempt>=wait))void fetchSource(kind);
+  }
+  if(changed)rebuild();
+}
+async function fetchSource(kind){
+  const s=source[kind],key=s.key,tab=s.tab;
+  s.busy=true;s.lastAttempt=Date.now();updateStatus();
+  const id=kind==='daily'?CONFIG.dailySheetId:CONFIG.weeklySheetId;
+  try{
+    const raw=await readSheet(id,tab,kind==='daily'?CONFIG.dailyRange:CONFIG.weeklyRange);
+    // A date/weekly rollover may occur while the request is in flight.
+    if(s.key!==key)return;
+    s.values=kind==='daily'?parseDaily(raw):parseWeekly(raw);s.at=new Date();s.error=null;
+  }catch(e){if(s.key===key)s.error=String(e.message||e)}
+  finally{s.busy=false;alignPeriod();rebuild();}
+}
+function rebuild(){
+  const merged=mergeData(source.weekly.values||[],source.daily.values||[]);
+  rows=merged.rows;ambiguous=merged.ambiguous;syncSelectors();render();updateStatus();
+}
+function setText(id,s){$(id).textContent=s}
+function updateStatus(){
+  const daily=source.daily,weekly=source.weekly;
+  const state=s=>s.error?(s.at?'stale':'error'):s.at?'ok':'loading';
+  for(const [kind,s] of Object.entries(source)){
+    const chip=$(kind+'Status'),st=state(s), prefix=kind==='daily'?'Diaria':'Semanal';
+    chip.className='source-chip '+st;
+    chip.textContent=prefix+' '+(s.tab||periods[kind])+' · '+({ok:s.busy?'actualizando':'conectada',loading:'conectando',error:'sin acceso',stale:'datos anteriores'})[st];
+    chip.title=s.error||'';
+  }
+  const statuses=[state(daily),state(weekly)], allOk=statuses.every(s=>s==='ok');
+  $('status').className='status '+(allOk?'ok':statuses.every(s=>s==='loading')?'loading':statuses.every(s=>s==='error')?'error':'mixed');
+  setText('statusText',allOk?'En línea':statuses.every(s=>s==='loading')?'Conectando…':statuses.every(s=>s==='error')?'Sin conexión':'Conexión parcial');
+  const timer=t=>t?t.toLocaleTimeString('es-MX',{timeZone:CONFIG.timezone,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}):'—';
+  setText('updated','Última lectura · Diaria '+timer(daily.at)+' · Semanal '+timer(weekly.at));
+  const notes=[];
+  if(daily.error)notes.push('No se pudo leer '+daily.tab+(daily.at?'; se conservan sus últimos datos válidos.':'.'));
+  if(weekly.error)notes.push('No se pudo leer '+weekly.tab+(weekly.at?'; se conservan sus últimos datos válidos.':'.'));
+  if(daily.error&&!daily.at||weekly.error&&!weekly.at)notes.push('Verifica acceso de lectura desde el navegador y que exista la pestaña.');
+  if(ambiguous)notes.push(ambiguous+' coincidencia(s) ambigua(s) o duplicada(s) omitida(s); revisa los IDs.');
+  $('connectionNote').hidden=!notes.length;
+  setText('connectionMessage',notes.join(' '));
+}
+const sortValue=v=>v===null||v===undefined?-1:v;
+function ranked(by=order){return [...rows].sort((a,b)=>sortValue(b[by])-sortValue(a[by])||sortValue(b[by==='today'?'week':'today'])-sortValue(a[by==='today'?'week':'today'])||a.name.localeCompare(b.name,'es'))}
+function metricTotal(key){return summable(rows.map(a=>a[key]))}
+function render(){
+  setText('cycle',periods.weekly+' · '+labelDate(periods.start)+' – '+labelDate(shift(periods.start,6))+' · Hoy '+periods.daily);
+  document.querySelectorAll('.dayHead').forEach((el,i)=>el.textContent=dayNames[i]+' '+periods.days[i].getUTCDate());
+  setText('daily',display(metricTotal('today')));setText('weekly',display(metricTotal('week')));
+  setText('callsToday',display(metricTotal('callsToday')));setText('callsWeek',display(metricTotal('callsWeek')));
+  const reported=key=>rows.filter(a=>a[key]!==null).length;
+  setText('dailyNote',reported('today')+' agentes con dato');
+  setText('weeklyNote',reported('week')+' agentes con validación');
+  setText('callsTodayNote',reported('callsToday')+' agentes con dato');
+  setText('callsWeekNote',reported('callsWeek')+' agentes con validación');
+  const scores=ranked();$('podium').replaceChildren();
+  scores.filter(a=>a[order]!==null&&a[order]>0).slice(0,3).forEach((a,i)=>{
+    const x=document.createElement('article');x.className='pod';x.innerHTML='<div class="medal"></div><div class="who"><strong></strong><label></label></div><div class="score"></div>';
+    x.querySelector('.medal').textContent=i+1;x.querySelector('strong').textContent=a.name;
+    x.querySelector('label').textContent=order==='today'?'Reviews hoy':'Reviews validadas';x.querySelector('.score').textContent=display(a[order]);$('podium').append(x);
+  });
+  const query=normName($('search').value), visible=scores.map((a,i)=>({a,i})).filter(({a})=>normName(a.name).includes(query)||a.id.includes(query));
+  setText('count',visible.length+' de '+rows.length+' agentes · orden por Reviews '+(order==='today'?'hoy':'validadas'));
+  const tbody=$('ranking');tbody.replaceChildren();
+  const maxToday=Math.max(1,...rows.map(a=>a.today??0)),maxWeek=Math.max(1,...rows.map(a=>a.week??0));
+  visible.forEach(({a,i})=>{
+    const tr=document.createElement('tr');
+    function td(value,cls=''){const t=document.createElement('td');t.className=cls;t.textContent=value;tr.append(t);return t}
+    function barCell(v,cls,max){const c=td(display(v),'numcell '+cls+(v===null?' unknown':''));if(v!==null){let bar=document.createElement('div'),fill=document.createElement('span');bar.className='microbar '+(cls==='week'?'week':'');fill.style.width=v/max*100+'%';bar.append(fill);c.append(bar)}}
+    td(a[order]===null?'—':String(i+1).padStart(2,'0'),'rank'+(a[order]===null?' unranked':i<3&&a[order]>0?' top':''));td(a.name,'agent');
+    barCell(a.today,'primary',maxToday);td(display(a.callsToday),'numcell call'+(a.callsToday===null?' unknown':''));
+    a.days.forEach(v=>td(display(v),'numcell'+(v===null?' unknown':'')));
+    barCell(a.week,'week',maxWeek);td(display(a.callsWeek),'numcell call'+(a.callsWeek===null?' unknown':''));tbody.append(tr);
+  });
+  if(!visible.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=12;td.className='empty';td.textContent=query?'No se encontraron agentes.':source.daily.error||source.weekly.error?'Sin resultados disponibles. Revisa el estado de conexión.':'Esperando datos de las hojas…';tr.append(td);tbody.append(tr)}
+  if(page==='analytics')drawAnalysis();if(page==='compare')drawCompare();
+}
+function switchPage(next){page=next;document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==next);document.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('active',b.dataset.page===next);b.setAttribute('aria-current',b.dataset.page===next?'page':'false')});render()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>switchPage(b.dataset.page));
+document.querySelectorAll('[data-order]').forEach(b=>b.onclick=()=>{order=b.dataset.order;document.querySelectorAll('[data-order]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))});render()});
+$('search').oninput=render;
+$('refresh').onclick=$('retry').onclick=()=>refreshData(true);
+$('tv').onclick=()=>{const tv=document.body.classList.toggle('tv');$('tv').setAttribute('aria-pressed',String(tv));if(tv){$('search').value='';switchPage('board')}setText('tv',tv?'Salir de TV':'Modo TV')};
+function syncSelectors(){
+  for(const id of ['agent','agentA','agentB']){
+    const el=$(id),prev=el.value;const signature=rows.map(a=>a.key+'|'+a.name).join(';');
+    if(el.dataset.signature===signature)continue;el.dataset.signature=signature;el.replaceChildren();
+    for(const a of rows){const o=document.createElement('option');o.value=a.key;o.textContent=a.name;el.append(o)}
+    if(rows.some(a=>a.key===prev))el.value=prev;else if(id==='agentB'&&rows.length>1)el.selectedIndex=1;
+    el.disabled=!rows.length;
+  }
+}
+for(const id of ['agent','agentA','agentB','metricA','metricB'])$(id).onchange=()=>{if(page==='analytics')drawAnalysis();if(page==='compare')drawCompare()};
+const get=id=>rows.find(a=>a.key===$(id).value);
+const labels=()=>[...periods.days.map((d,i)=>dayNames[i]+' '+d.getUTCDate()),'Hoy'];
+const data=(a,metric)=>metric==='calls'?[...a.callDays,a.callsToday]:[...a.days,a.today];
+function average(metric){return labels().map((_,i)=>{const vals=rows.map(a=>data(a,metric)[i]).filter(v=>v!==null);return vals.length?Math.round(vals.reduce((s,v)=>s+v,0)/vals.length*10)/10:null})}
+function drawChart(chartId,legendId,a,b,labelA,labelB){
+  const chart=$(chartId),legend=$(legendId),max=Math.max(1,...a.filter(v=>v!==null),...b.filter(v=>v!==null));chart.replaceChildren();legend.replaceChildren();
+  for(const [i,day] of labels().entries()){const g=document.createElement('div');g.className='group';const bars=document.createElement('div');bars.className='bars';
+    [a[i],b[i]].forEach((v,j)=>{const bar=document.createElement('div');bar.className='vbar'+(j?' alt':'');bar.style.height=(v===null?0:v/max*85)+'%';const l=document.createElement('span');l.textContent=display(v);bar.append(l);bars.append(bar)});
+    const lbl=document.createElement('div');lbl.className='xlab';lbl.textContent=day;g.append(bars,lbl);chart.append(g)}
+  [labelA,labelB].forEach((s,i)=>{const l=document.createElement('span'),m=document.createElement('i');m.className='mark'+(i?' alt':'');l.append(m,document.createTextNode(s));legend.append(l)})
+}
+function summary(a,root){root.replaceChildren();const h=document.createElement('h2');h.textContent=a.name;root.append(h);
+  const position=a.today===null?null:ranked('today').findIndex(x=>x.key===a.key)+1;
+  for(const [label,value] of [['Reviews hoy',a.today],['Reviews validadas',a.week],['Calls hoy',a.callsToday],['Calls validadas',a.callsWeek],['Posición diaria',position]]){const w=document.createElement('div');w.className='summaryline';const l=document.createElement('span'),r=document.createElement('strong');l.textContent=label;r.textContent=display(value);w.append(l,r);root.append(w)}
+}
+function drawAnalysis(){const a=get('agent'),metric=$('metricA').value;if(!a){setText('analysisTitle','Sin agentes disponibles');$('analysisChart').replaceChildren();$('analysisLegend').replaceChildren();$('agentSummary').replaceChildren();return}setText('analysisTitle',a.name+' · '+(metric==='calls'?'Calls':'Reviews'));drawChart('analysisChart','analysisLegend',data(a,metric),average(metric),a.name,'Promedio del equipo');summary(a,$('agentSummary'))}
+function drawCompare(){const a=get('agentA'),b=get('agentB'),metric=$('metricB').value;$('compareSummary').replaceChildren();if(!a||!b){$('compareChart').replaceChildren();$('compareLegend').replaceChildren();return}drawChart('compareChart','compareLegend',data(a,metric),data(b,metric),a.name,b.name);for(const p of [a,b]){const card=document.createElement('div');card.className='card';summary(p,card);$('compareSummary').append(card)}}
+function renderRecords(){
+  const r=$('records');r.replaceChildren();const p=document.createElement('p');p.textContent=records.filter(a=>a.type==='Review').length+' Reviews · '+records.filter(a=>a.type==='Call').length+' Calls';r.append(p);
+  records.slice().reverse().forEach(a=>{const line=document.createElement('div');line.className='record';const name=document.createElement('span');name.textContent=a.type+' · '+a.when;const del=document.createElement('button');del.textContent='Quitar';del.onclick=()=>{records=records.filter(x=>x.id!==a.id);renderRecords()};line.append(name,del);r.append(line)})
+}
+document.querySelectorAll('[data-track]').forEach(b=>b.onclick=()=>{records.push({id:++counter,type:b.dataset.track,when:new Date().toLocaleTimeString('es-MX',{timeZone:CONFIG.timezone})});setText('trackMsg',b.dataset.track+' registrada en esta sesión.');renderRecords()});
+renderRecords();refreshData(true);setInterval(()=>refreshData(),1000);
+</script></body></html>
